@@ -31,4 +31,36 @@ class ProfileValidatorTest {
     void returnsFalseWhenNotificationsIsOff() {
         assertFalse(ProfileValidator.isNotified(notificationsOff));
     }
+
+    @Test
+    void returnsFalseWhenUserIsNull() {
+        assertFalse(ProfileValidator.isNotified(null)); 
+    }
+        
+    @Test 
+    void returnsNotSetWhenNotificationsIsMissing() {
+        assertTrue(ProfileValidator.notificationLabel(withoutNotifications).equals("not set"));
+    }   
+
+    @Test 
+    void returnsNotSetWhenUserIsNull() {
+        assertTrue(ProfileValidator.notificationLabel(null).equals("not set"));
+    }
+
+    @Test
+    void returnsOnWhenNotificationsIsOn() {
+        assertTrue(ProfileValidator.notificationLabel(withNotifications).equals("on"));     
+    }   
+    @Test
+    void returnsOffWhenNotificationsIsOff() {
+        assertTrue(ProfileValidator.notificationLabel(notificationsOff).equals("off")); 
+    }
+
+    @Test
+    void returnsNotSetWhenThereAreNoSettings() {
+        assertTrue(ProfileValidator.notificationLabel(withoutSettings).equals("not set"));
+    }
+
+
+
 }
